@@ -1,15 +1,18 @@
 <h2>Liste des colis</h2>
 
+<input (input)="filtrer($event)" placeholder="Rechercher une référence" />
+
 @if (chargement()) {
   <p>Chargement…</p>
 } @else {
-  @for (c of colis(); track c.id) {
+  @for (c of colisFiltres(); track c.id) {
     <div class="carte">
       <h3>{{ c.reference }}</h3>
       <p>Destination : {{ c.destination }}</p>
       <p>Statut : {{ c.statut }}</p>
+      <button (click)="changerStatut(c.id)">Changer le statut</button>
     </div>
   } @empty {
-    <p>Aucun colis pour le moment.</p>
+    <p>Aucun colis trouvé.</p>
   }
 }
