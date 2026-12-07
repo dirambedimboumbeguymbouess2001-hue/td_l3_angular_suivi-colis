@@ -1,20 +1,45 @@
-import { Colis } from '../../models/colis';
-import { calculerTarif } from '../tarif';
 import { Component } from '@angular/core';
+import { Colis } from '../../models/colis';
 
 @Component({
-  imports: [],
   selector: 'app-colis-liste',
-  styleUrl: './colis-liste.scss',
+  imports: [],
   templateUrl: './colis-liste.html',
+  styleUrl: './colis-liste.scss',
 })
-export class ColisListe {   colisTest: Colis = {
-    id: 1,
-    reference: 'CLS-001',
-    destination: 'Port-Gentil',
-    poidsKg: 10,
-    statut: 'en_attente',
-    dateCreation: '2026-12-08',
-  };
-
-  tarifTest = calculerTarif(this.colisTest);}
+export class ColisListe {
+  colis: Colis[] = [
+    {
+      id: 1,
+      reference: 'CLS-001',
+      destination: 'Libreville',
+      poidsKg: 5,
+      statut: 'livre',
+      dateCreation: '2026-12-01',
+    },
+    {
+      id: 2,
+      reference: 'CLS-002',
+      destination: 'Port-Gentil',
+      poidsKg: 12.5,
+      statut: 'en_transit',
+      dateCreation: '2026-12-04',
+    },
+    {
+      id: 3,
+      reference: 'CLS-003',
+      destination: 'Oyem',
+      poidsKg: 8,
+      statut: 'en_attente',
+      dateCreation: '2026-12-06',
+    },
+    {
+      id: 4,
+      reference: 'CLS-004',
+      destination: 'Franceville',
+      poidsKg: 25,
+      statut: 'perdu',
+      dateCreation: '2026-11-28',
+    },
+  ];
+}
