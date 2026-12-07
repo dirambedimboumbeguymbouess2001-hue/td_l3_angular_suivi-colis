@@ -1,5 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Colis } from '../../models/colis';
+
+const DONNEES: Colis[] = [
+  {
+    id: 1,
+    reference: 'CLS-001',
+    destination: 'Libreville',
+    poidsKg: 5,
+    statut: 'livre',
+    dateCreation: '2026-12-01',
+  },
+  {
+    id: 2,
+    reference: 'CLS-002',
+    destination: 'Port-Gentil',
+    poidsKg: 12.5,
+    statut: 'en_transit',
+    dateCreation: '2026-12-04',
+  },
+  {
+    id: 3,
+    reference: 'CLS-003',
+    destination: 'Oyem',
+    poidsKg: 8,
+    statut: 'en_attente',
+    dateCreation: '2026-12-06',
+  },
+  {
+    id: 4,
+    reference: 'CLS-004',
+    destination: 'Franceville',
+    poidsKg: 25,
+    statut: 'perdu',
+    dateCreation: '2026-11-28',
+  },
+];
 
 @Component({
   selector: 'app-colis-liste',
@@ -7,39 +42,14 @@ import { Colis } from '../../models/colis';
   templateUrl: './colis-liste.html',
   styleUrl: './colis-liste.scss',
 })
-export class ColisListe {
-  colis: Colis[] = [
-    {
-      id: 1,
-      reference: 'CLS-001',
-      destination: 'Libreville',
-      poidsKg: 5,
-      statut: 'livre',
-      dateCreation: '2026-12-01',
-    },
-    {
-      id: 2,
-      reference: 'CLS-002',
-      destination: 'Port-Gentil',
-      poidsKg: 12.5,
-      statut: 'en_transit',
-      dateCreation: '2026-12-04',
-    },
-    {
-      id: 3,
-      reference: 'CLS-003',
-      destination: 'Oyem',
-      poidsKg: 8,
-      statut: 'en_attente',
-      dateCreation: '2026-12-06',
-    },
-    {
-      id: 4,
-      reference: 'CLS-004',
-      destination: 'Franceville',
-      poidsKg: 25,
-      statut: 'perdu',
-      dateCreation: '2026-11-28',
-    },
-  ];
+export class ColisListe implements OnInit {
+  chargement = signal(true);
+  colis = signal<Colis[]>([]);
+
+  ngOnInit(): void {
+    setTimeout(() => {
+      this.colis.set(DONNEES);
+      this.chargement.set(false);
+    }, 1500);
+  }
 }

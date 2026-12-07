@@ -1,9 +1,15 @@
 <h2>Liste des colis</h2>
 
-@for (c of colis; track c.id) {
-  <div class="carte">
-    <h3>{{ c.reference }}</h3>
-    <p>Destination : {{ c.destination }}</p>
-    <p>Statut : {{ c.statut }}</p>
-  </div>
+@if (chargement()) {
+  <p>Chargement…</p>
+} @else {
+  @for (c of colis(); track c.id) {
+    <div class="carte">
+      <h3>{{ c.reference }}</h3>
+      <p>Destination : {{ c.destination }}</p>
+      <p>Statut : {{ c.statut }}</p>
+    </div>
+  } @empty {
+    <p>Aucun colis pour le moment.</p>
+  }
 }
