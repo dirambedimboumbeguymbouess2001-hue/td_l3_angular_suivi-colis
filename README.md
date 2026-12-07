@@ -1,59 +1,49 @@
-# SuiviColis
+# Suivi des colis
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+Application web de suivi de colis, réalisée avec Angular dans le cadre du cours « Framework front-end Angular » (Licence 3 GLDA, IPEA, Libreville).
 
-## Development server
+Auteur : DIRAMBE DI MBOUMBE Guy M.
 
-To start a local development server, run:
+## Prérequis
 
-```bash
-ng serve
-```
+- Node.js en version LTS (v20 ou plus récent)
+- npm (installé avec Node.js)
+- Angular CLI
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Pour vérifier :
 
 ```bash
-ng generate component component-name
+node -v
+npm -v
+ng version
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Si le CLI Angular n'est pas installé :
 
 ```bash
-ng generate --help
+npm install -g @angular/cli
 ```
 
-## Building
-
-To build the project run:
+## Installation
 
 ```bash
-ng build
+git clone https://github.com/dirambedimboumbeguymbouess2001-hue/td_l3_angular_suivi-colis.git
+cd td_l3_angular_suivi-colis
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Lancer le projet
 
 ```bash
-ng test
+ng serve -o
 ```
 
-## Running end-to-end tests
+L'application s'ouvre sur http://localhost:4200. Elle se recharge automatiquement à chaque enregistrement d'un fichier.
 
-For end-to-end (e2e) testing, run:
+## Autres commandes utiles
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Commande | Effet |
+|---|---|
+| `ng test` | Lance les tests unitaires |
+| `ng build` | Construit la version de production dans `dist/` |
+| `ng g c dossier/nom` | Génère un composant |
