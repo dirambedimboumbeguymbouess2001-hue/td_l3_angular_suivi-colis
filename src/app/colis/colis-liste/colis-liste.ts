@@ -1,3 +1,4 @@
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, OnInit, computed, signal } from '@angular/core';
 import { Colis } from '../../models/colis';
 
@@ -38,7 +39,7 @@ const DONNEES: Colis[] = [
 
 @Component({
   selector: 'app-colis-liste',
-  imports: [],
+    imports: [DatePipe, DecimalPipe],
   templateUrl: './colis-liste.html',
   styleUrl: './colis-liste.scss',
 })

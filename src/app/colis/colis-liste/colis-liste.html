@@ -9,7 +9,25 @@
     <div class="carte">
       <h3>{{ c.reference }}</h3>
       <p>Destination : {{ c.destination }}</p>
-      <p>Statut : {{ c.statut }}</p>
+      <p>Poids : {{ c.poidsKg | number: '1.1-2' }} kg</p>
+      <p>Créé le : {{ c.dateCreation | date: 'dd/MM/yyyy' }}</p>
+      <p>
+        Statut :
+        @switch (c.statut) {
+          @case ('livre') {
+            <span class="statut vert">Livré</span>
+          }
+          @case ('en_transit') {
+            <span class="statut orange">En transit</span>
+          }
+          @case ('en_attente') {
+            <span class="statut gris">En attente</span>
+          }
+          @case ('perdu') {
+            <span class="statut rouge">Perdu</span>
+          }
+        }
+      </p>
       <button (click)="changerStatut(c.id)">Changer le statut</button>
     </div>
   } @empty {
