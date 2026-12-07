@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './classe.scss',
 })
 export class Classe {
-  classe = 'L3 infomatique';
+  classe = 'L3 informatique';
 }
