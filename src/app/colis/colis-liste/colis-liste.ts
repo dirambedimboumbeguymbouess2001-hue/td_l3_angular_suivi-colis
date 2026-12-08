@@ -1,4 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Colis } from '../../models/colis';
 import { ColisCarte } from '../colis-carte/colis-carte';
 import { ColisService } from '../colis-service';
 
@@ -13,6 +15,7 @@ export class ColisListe implements OnInit {
 
   chargement = signal(true);
   erreur = signal<string | null>(null);
+  erreurAction = signal<string | null>(null);
   recherche = signal('');
   colis = this.service.colis;
 
@@ -37,22 +40,32 @@ export class ColisListe implements OnInit {
   }
 
   changerStatut(id: number): void {
-    this.service.changerStatut(id);
+    const colis = this.colis().find((c) => c.id === id);
+    if (colis) {
+      this.executer(this.service.changerStatut(colis));
+    }
   }
 
   retirer(id: number): void {
-    this.service.retirer(id);
+    this.executer(this.service.supprimer(id));
   }
 
   ajouterColisTest(): void {
-    const id = Date.now();
-    this.service.ajouter({
-      id,
-      reference: `CLS-${String(id % 1000).padStart(3, '0')}`,
-      destination: 'Lambaréné',
-      poidsKg: 3,
-      statut: 'en_attente',
-      dateCreation: new Date().toISOString().slice(0, 10),
+    this.executer(
+      this.service.creer({
+        reference: `CLS-${String(Date.now() % 1000).padStart(3, '0')}`,
+        destination: 'Lambaréné',
+        poidsKg: 3,
+        statut: 'en_attente',
+        dateCreation: new Date().toISOString().slice(0, 10),
+      }),
+    );
+  }
+
+  private executer(operation: Observable<Colis[]>): void {
+    this.erreurAction.set(null);
+    operation.subscribe({
+      error: () => this.erreurAction.set('Opération impossible. Le serveur est-il lancé ?'),
     });
   }
 }

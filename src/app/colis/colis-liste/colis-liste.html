@@ -3,6 +3,10 @@
 <input (input)="filtrer($event)" placeholder="Rechercher une référence" />
 <button (click)="ajouterColisTest()">Ajouter un colis (test)</button>
 
+@if (erreurAction()) {
+  <p class="erreur">{{ erreurAction() }}</p>
+}
+
 @if (chargement()) {
   <p>Chargement…</p>
 } @else if (erreur()) {

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Colis } from '../models/colis';
 import { statutSuivant } from './statuts';
@@ -19,18 +19,20 @@ export class ColisService {
     return this.http.get<Colis[]>(this.url).pipe(tap((liste) => this.donnees.set(liste)));
   }
 
-  ajouter(c: Colis): void {
-    this.donnees.update((liste) => [...liste, c]);
+  creer(colis: Omit<Colis, 'id'>): Observable<Colis[]> {
+    return this.http.post<Colis>(this.url, colis).pipe(switchMap(() => this.lister()));
   }
 
-  retirer(id: number): void {
-    this.donnees.update((liste) => liste.filter((c) => c.id !== id));
+  modifier(id: number, colis: Partial<Colis>): Observable<Colis[]> {
+    return this.http.put<Colis>(`${this.url}/${id}`, colis).pipe(switchMap(() => this.lister()));
   }
 
-  changerStatut(id: number): void {
-    this.donnees.update((liste) =>
-      liste.map((c) => (c.id === id ? { ...c, statut: statutSuivant(c.statut) } : c)),
-    );
+  supprimer(id: number): Observable<Colis[]> {
+    return this.http.delete<void>(`${this.url}/${id}`).pipe(switchMap(() => this.lister()));
+  }
+
+  changerStatut(colis: Colis): Observable<Colis[]> {
+    return this.modifier(colis.id, { ...colis, statut: statutSuivant(colis.statut) });
   }
 
   calculerTarif(colis: Colis): number {
