@@ -12,6 +12,7 @@ export class ColisListe implements OnInit {
   private service = inject(ColisService);
 
   chargement = signal(true);
+  erreur = signal<string | null>(null);
   recherche = signal('');
   colis = this.service.colis;
 
@@ -22,7 +23,13 @@ export class ColisListe implements OnInit {
   );
 
   ngOnInit(): void {
-    setTimeout(() => this.chargement.set(false), 1500);
+    this.service.lister().subscribe({
+      next: () => this.chargement.set(false),
+      error: () => {
+        this.erreur.set('Impossible de charger les colis. Le serveur est-il lancé ?');
+        this.chargement.set(false);
+      },
+    });
   }
 
   filtrer(e: Event): void {

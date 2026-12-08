@@ -5,6 +5,8 @@
 
 @if (chargement()) {
   <p>Chargement…</p>
+} @else if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
 } @else {
   @for (c of colisFiltres(); track c.id) {
     <app-colis-carte

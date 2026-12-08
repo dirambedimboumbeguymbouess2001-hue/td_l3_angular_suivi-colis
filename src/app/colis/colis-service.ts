@@ -1,14 +1,23 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { Colis } from '../models/colis';
-import { COLIS_DE_DEMO } from './donnees-demo';
 import { statutSuivant } from './statuts';
 
 @Injectable({ providedIn: 'root' })
 export class ColisService {
-  private donnees = signal<Colis[]>(COLIS_DE_DEMO);
+  private http = inject(HttpClient);
+  private url = environment.apiUrl + '/colis';
+
+  private donnees = signal<Colis[]>([]);
 
   readonly colis = this.donnees.asReadonly();
   readonly total = computed(() => this.donnees().length);
+
+  lister(): Observable<Colis[]> {
+    return this.http.get<Colis[]>(this.url).pipe(tap((liste) => this.donnees.set(liste)));
+  }
 
   ajouter(c: Colis): void {
     this.donnees.update((liste) => [...liste, c]);
