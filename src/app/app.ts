@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { ColisService } from './colis/colis-service';
+import { Component, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { Nom } from './nom/nom';
@@ -16,4 +17,6 @@ import { ColisDetail } from './colis/colis-detail/colis-detail';
 export class App {
   groupe = 'DIRAMBEDI MBOUMBE Guy M.';
   aujourdhui = new Date();
+    private service = inject(ColisService);
+  total = this.service.total;
 }

@@ -36,4 +36,16 @@ export class ColisListe implements OnInit {
   retirer(id: number): void {
     this.service.retirer(id);
   }
+
+  ajouterColisTest(): void {
+    const id = Date.now();
+    this.service.ajouter({
+      id,
+      reference: `CLS-${String(id % 1000).padStart(3, '0')}`,
+      destination: 'Lambaréné',
+      poidsKg: 3,
+      statut: 'en_attente',
+      dateCreation: new Date().toISOString().slice(0, 10),
+    });
+  }
 }

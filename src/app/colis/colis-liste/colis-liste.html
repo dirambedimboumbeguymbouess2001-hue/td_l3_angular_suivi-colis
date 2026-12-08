@@ -1,6 +1,7 @@
 <h2>Liste des colis</h2>
 
 <input (input)="filtrer($event)" placeholder="Rechercher une référence" />
+<button (click)="ajouterColisTest()">Ajouter un colis (test)</button>
 
 @if (chargement()) {
   <p>Chargement…</p>
