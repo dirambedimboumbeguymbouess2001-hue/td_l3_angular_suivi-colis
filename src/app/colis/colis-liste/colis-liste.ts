@@ -1,19 +1,16 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, OnInit, computed, signal } from '@angular/core';
 import { Colis } from '../../models/colis';
+import { ColisCarte } from '../colis-carte/colis-carte';
 import { COLIS_DE_DEMO } from '../donnees-demo';
-import { COULEURS_STATUT, LIBELLES_STATUT, statutSuivant } from '../statuts';
+import { statutSuivant } from '../statuts';
 
 @Component({
   selector: 'app-colis-liste',
-  imports: [DatePipe, DecimalPipe],
+  imports: [ColisCarte],
   templateUrl: './colis-liste.html',
   styleUrl: './colis-liste.scss',
 })
 export class ColisListe implements OnInit {
-  readonly libelles = LIBELLES_STATUT;
-  readonly couleurs = COULEURS_STATUT;
-
   chargement = signal(true);
   colis = signal<Colis[]>([]);
   recherche = signal('');
@@ -39,5 +36,9 @@ export class ColisListe implements OnInit {
     this.colis.update((liste) =>
       liste.map((c) => (c.id === id ? { ...c, statut: statutSuivant(c.statut) } : c)),
     );
+  }
+
+  retirer(id: number): void {
+    this.colis.update((liste) => liste.filter((c) => c.id !== id));
   }
 }

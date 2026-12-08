@@ -6,17 +6,11 @@
   <p>Chargement…</p>
 } @else {
   @for (c of colisFiltres(); track c.id) {
-    <div class="carte">
-      <h3>{{ c.reference }}</h3>
-      <p>Destination : {{ c.destination }}</p>
-      <p>Poids : {{ c.poidsKg | number: '1.1-2' }} kg</p>
-      <p>Créé le : {{ c.dateCreation | date: 'dd/MM/yyyy' }}</p>
-      <p>
-        Statut :
-        <span class="statut" [class]="couleurs[c.statut]">{{ libelles[c.statut] }}</span>
-      </p>
-      <button (click)="changerStatut(c.id)">Changer le statut</button>
-    </div>
+    <app-colis-carte
+      [colis]="c"
+      (changerStatut)="changerStatut($event)"
+      (supprimer)="retirer($event)"
+    />
   } @empty {
     <p>Aucun colis trouvé.</p>
   }

@@ -1,0 +1,12 @@
+<div class="carte">
+  <h3>{{ colis().reference }}</h3>
+  <p>Destination : {{ colis().destination }}</p>
+  <p>Poids : {{ colis().poidsKg | number: '1.1-2' }} kg</p>
+  <p>Créé le : {{ colis().dateCreation | date: 'dd/MM/yyyy' }}</p>
+  <p>
+    Statut :
+    <span class="statut" [class]="couleurs[colis().statut]">{{ libelles[colis().statut] }}</span>
+  </p>
+  <button (click)="onChangerStatut()">Changer le statut</button>
+  <button (click)="onSupprimer()">Supprimer</button>
+</div>
