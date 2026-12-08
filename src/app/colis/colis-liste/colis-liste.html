@@ -11,6 +11,7 @@
   <p>Chargement…</p>
 } @else if (erreur()) {
   <p class="erreur">{{ erreur() }}</p>
+  <button (click)="charger()">Réessayer</button>
 } @else {
   @for (c of colisFiltres(); track c.id) {
     <app-colis-carte

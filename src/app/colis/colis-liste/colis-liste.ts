@@ -26,10 +26,16 @@ export class ColisListe implements OnInit {
   );
 
   ngOnInit(): void {
+    this.charger();
+  }
+
+  charger(): void {
+    this.chargement.set(true);
+    this.erreur.set(null);
     this.service.lister().subscribe({
       next: () => this.chargement.set(false),
-      error: () => {
-        this.erreur.set('Impossible de charger les colis. Le serveur est-il lancé ?');
+      error: (e: Error) => {
+        this.erreur.set(e.message);
         this.chargement.set(false);
       },
     });
@@ -65,7 +71,7 @@ export class ColisListe implements OnInit {
   private executer(operation: Observable<Colis[]>): void {
     this.erreurAction.set(null);
     operation.subscribe({
-      error: () => this.erreurAction.set('Opération impossible. Le serveur est-il lancé ?'),
+      error: (e: Error) => this.erreurAction.set(e.message),
     });
   }
 }

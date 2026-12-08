@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, switchMap, tap } from 'rxjs';
+import { Observable, catchError, retry, switchMap, tap, throwError } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Colis } from '../models/colis';
 import { statutSuivant } from './statuts';
@@ -16,19 +16,32 @@ export class ColisService {
   readonly total = computed(() => this.donnees().length);
 
   lister(): Observable<Colis[]> {
-    return this.http.get<Colis[]>(this.url).pipe(tap((liste) => this.donnees.set(liste)));
+    return this.http.get<Colis[]>(this.url).pipe(
+      retry(1),
+      catchError((e: HttpErrorResponse) => this.erreurLisible(e)),
+      tap((liste) => this.donnees.set(liste)),
+    );
   }
 
   creer(colis: Omit<Colis, 'id'>): Observable<Colis[]> {
-    return this.http.post<Colis>(this.url, colis).pipe(switchMap(() => this.lister()));
+    return this.http.post<Colis>(this.url, colis).pipe(
+      catchError((e: HttpErrorResponse) => this.erreurLisible(e)),
+      switchMap(() => this.lister()),
+    );
   }
 
   modifier(id: number, colis: Partial<Colis>): Observable<Colis[]> {
-    return this.http.put<Colis>(`${this.url}/${id}`, colis).pipe(switchMap(() => this.lister()));
+    return this.http.put<Colis>(`${this.url}/${id}`, colis).pipe(
+      catchError((e: HttpErrorResponse) => this.erreurLisible(e)),
+      switchMap(() => this.lister()),
+    );
   }
 
   supprimer(id: number): Observable<Colis[]> {
-    return this.http.delete<void>(`${this.url}/${id}`).pipe(switchMap(() => this.lister()));
+    return this.http.delete<void>(`${this.url}/${id}`).pipe(
+      catchError((e: HttpErrorResponse) => this.erreurLisible(e)),
+      switchMap(() => this.lister()),
+    );
   }
 
   changerStatut(colis: Colis): Observable<Colis[]> {
@@ -49,5 +62,15 @@ export class ColisService {
     const prixParKg = colis.poidsKg > 20 ? 400 : 300;
 
     return base + colis.poidsKg * prixParKg;
+  }
+
+  private erreurLisible(e: HttpErrorResponse): Observable<never> {
+    const message =
+      e.status === 0
+        ? 'Pas de connexion au serveur. Vérifie ta connexion puis réessaie.'
+        : e.status === 404
+          ? 'Ressource introuvable.'
+          : `Erreur ${e.status}`;
+    return throwError(() => new Error(message));
   }
 }
