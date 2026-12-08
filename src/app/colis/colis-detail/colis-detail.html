@@ -1,2 +1,23 @@
-<h2>Détail du colis</h2>
-<p>Le détail sera affiché à l'exercice 6.2.</p>
+<a routerLink="/colis">← Retour à la liste</a>
+
+@if (chargement()) {
+  <p>Chargement…</p>
+} @else if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
+  <button (click)="charger()">Réessayer</button>
+} @else {
+  @if (colis(); as c) {
+    <h2>Colis {{ c.reference }}</h2>
+    <p>Destination : {{ c.destination }}</p>
+    <p>Poids : {{ c.poidsKg | number: '1.1-2' }} kg</p>
+    <p>Tarif : {{ tarif() | currency: 'XAF' : 'symbol' : '1.0-0' }}</p>
+    <p>Créé le : {{ c.dateCreation | date: 'dd/MM/yyyy' }}</p>
+    <p>
+      Statut :
+      <span class="statut" [class]="couleurs[c.statut]">{{ libelles[c.statut] }}</span>
+    </p>
+    @if (c.expediteur) {
+      <p>Expéditeur : {{ c.expediteur.nom }} ({{ c.expediteur.telephone }})</p>
+    }
+  }
+}

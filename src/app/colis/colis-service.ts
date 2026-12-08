@@ -29,6 +29,12 @@ export class ColisService {
       .pipe(catchError((e: HttpErrorResponse) => this.erreurLisible(e)));
   }
 
+  obtenir(id: number): Observable<Colis> {
+    return this.http
+      .get<Colis>(`${this.url}/${id}`)
+      .pipe(catchError((e: HttpErrorResponse) => this.erreurLisible(e)));
+  }
+
   creer(colis: Omit<Colis, 'id'>): Observable<Colis[]> {
     return this.http.post<Colis>(this.url, colis).pipe(
       catchError((e: HttpErrorResponse) => this.erreurLisible(e)),

@@ -8,6 +8,7 @@
     Statut :
     <span class="statut" [class]="couleurs[colis().statut]">{{ libelles[colis().statut] }}</span>
   </p>
+  <p><a [routerLink]="['/colis', colis().id]">Voir le détail</a></p>
   <button (click)="onChangerStatut()">Changer le statut</button>
   <button (click)="onSupprimer()">Supprimer</button>
 </app-carte>
