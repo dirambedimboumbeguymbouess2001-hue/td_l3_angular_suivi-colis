@@ -1,12 +1,14 @@
 <h1>Suivi des colis ({{ total() }})</h1>
 <p>Groupe : {{ groupe }}</p>
-<p>Date du jour : {{ aujourdhui | date:'dd/MM/yyyy' }}</p>
+<p>Date du jour : {{ aujourdhui | date: 'dd/MM/yyyy' }}</p>
 
 <app-nom></app-nom>
 <app-date-jour></app-date-jour>
 <app-classe></app-classe>
 
-<app-colis-liste />
-<app-colis-detail />
+<nav>
+  <a routerLink="/colis" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Colis</a>
+  <a routerLink="/colis/nouveau" routerLinkActive="actif">Nouveau colis</a>
+</nav>
 
 <router-outlet />

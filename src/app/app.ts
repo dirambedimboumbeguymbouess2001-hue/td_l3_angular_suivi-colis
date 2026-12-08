@@ -1,22 +1,21 @@
-import { ColisService } from './colis/colis-service';
-import { Component, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
-import { Nom } from './nom/nom';
-import { DateJour } from './date-jour/date-jour';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Classe } from './classe/classe';
-import { ColisListe } from './colis/colis-liste/colis-liste';
-import { ColisDetail } from './colis/colis-detail/colis-detail';
+import { ColisService } from './colis/colis-service';
+import { DateJour } from './date-jour/date-jour';
+import { Nom } from './nom/nom';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DatePipe, Nom, DateJour, Classe, ColisListe, ColisDetail],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, DatePipe, Nom, DateJour, Classe],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
+  private service = inject(ColisService);
+  total = this.service.total;
+
   groupe = 'DIRAMBEDI MBOUMBE Guy M.';
   aujourdhui = new Date();
-    private service = inject(ColisService);
-  total = this.service.total;
 }
