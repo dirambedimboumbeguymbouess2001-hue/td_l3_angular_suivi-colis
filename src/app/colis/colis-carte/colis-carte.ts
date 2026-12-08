@@ -1,11 +1,12 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { Colis } from '../../models/colis';
+import { Carte } from '../../shared/carte/carte';
 import { COULEURS_STATUT, LIBELLES_STATUT } from '../statuts';
 
 @Component({
   selector: 'app-colis-carte',
-  imports: [DatePipe, DecimalPipe],
+  imports: [DatePipe, DecimalPipe, Carte],
   templateUrl: './colis-carte.html',
   styleUrl: './colis-carte.scss',
 })
