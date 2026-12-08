@@ -2,6 +2,7 @@
   <h3 titre>{{ colis().reference }}</h3>
   <p>Destination : {{ colis().destination }}</p>
   <p>Poids : {{ colis().poidsKg | number: '1.1-2' }} kg</p>
+  <p>Tarif : {{ tarif() | currency: 'XAF' : 'symbol' : '1.0-0' }}</p>
   <p>Créé le : {{ colis().dateCreation | date: 'dd/MM/yyyy' }}</p>
   <p>
     Statut :
