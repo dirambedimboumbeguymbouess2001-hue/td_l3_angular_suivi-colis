@@ -1,8 +1,6 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
-import { Colis } from '../../models/colis';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ColisCarte } from '../colis-carte/colis-carte';
-import { COLIS_DE_DEMO } from '../donnees-demo';
-import { statutSuivant } from '../statuts';
+import { ColisService } from '../colis-service';
 
 @Component({
   selector: 'app-colis-liste',
@@ -11,9 +9,11 @@ import { statutSuivant } from '../statuts';
   styleUrl: './colis-liste.scss',
 })
 export class ColisListe implements OnInit {
+  private service = inject(ColisService);
+
   chargement = signal(true);
-  colis = signal<Colis[]>([]);
   recherche = signal('');
+  colis = this.service.colis;
 
   colisFiltres = computed(() =>
     this.colis().filter((c) =>
@@ -22,10 +22,7 @@ export class ColisListe implements OnInit {
   );
 
   ngOnInit(): void {
-    setTimeout(() => {
-      this.colis.set(COLIS_DE_DEMO);
-      this.chargement.set(false);
-    }, 1500);
+    setTimeout(() => this.chargement.set(false), 1500);
   }
 
   filtrer(e: Event): void {
@@ -33,12 +30,10 @@ export class ColisListe implements OnInit {
   }
 
   changerStatut(id: number): void {
-    this.colis.update((liste) =>
-      liste.map((c) => (c.id === id ? { ...c, statut: statutSuivant(c.statut) } : c)),
-    );
+    this.service.changerStatut(id);
   }
 
   retirer(id: number): void {
-    this.colis.update((liste) => liste.filter((c) => c.id !== id));
+    this.service.retirer(id);
   }
 }
