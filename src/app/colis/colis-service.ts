@@ -23,6 +23,12 @@ export class ColisService {
     );
   }
 
+  rechercher(terme: string): Observable<Colis[]> {
+    return this.http
+      .get<Colis[]>(this.url, { params: { q: terme } })
+      .pipe(catchError((e: HttpErrorResponse) => this.erreurLisible(e)));
+  }
+
   creer(colis: Omit<Colis, 'id'>): Observable<Colis[]> {
     return this.http.post<Colis>(this.url, colis).pipe(
       catchError((e: HttpErrorResponse) => this.erreurLisible(e)),

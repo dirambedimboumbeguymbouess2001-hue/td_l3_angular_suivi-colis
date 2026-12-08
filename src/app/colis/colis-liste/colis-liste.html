@@ -1,6 +1,6 @@
 <h2>Liste des colis</h2>
 
-<input (input)="filtrer($event)" placeholder="Rechercher une référence" />
+<input [formControl]="recherche" placeholder="Rechercher un colis" />
 <button (click)="ajouterColisTest()">Ajouter un colis (test)</button>
 
 @if (erreurAction()) {
@@ -13,7 +13,7 @@
   <p class="erreur">{{ erreur() }}</p>
   <button (click)="charger()">Réessayer</button>
 } @else {
-  @for (c of colisFiltres(); track c.id) {
+  @for (c of resultats(); track c.id) {
     <app-colis-carte
       [colis]="c"
       (changerStatut)="changerStatut($event)"
