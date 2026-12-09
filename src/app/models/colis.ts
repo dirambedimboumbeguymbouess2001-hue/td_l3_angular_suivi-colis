@@ -1,5 +1,10 @@
 import { Client } from './client';
 
+export interface Etape {
+  ville: string;
+  date: string;
+}
+
 export interface Colis {
   id: number;
   reference: string;
@@ -7,5 +12,6 @@ export interface Colis {
   poidsKg: number;
   statut: 'en_attente' | 'en_transit' | 'livre' | 'perdu';
   dateCreation: string;
-  expediteur?: Client; // facultatif
+  expediteur?: Client;
+  etapes?: Etape[];
 }

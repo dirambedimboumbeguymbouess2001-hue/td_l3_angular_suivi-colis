@@ -46,6 +46,27 @@
         <small class="erreur">{{ message }}</small>
       }
     </fieldset>
+
+    <fieldset>
+      <legend>Étapes du trajet</legend>
+
+      <div formArrayName="etapes">
+        @for (etape of etapes.controls; track $index; let i = $index) {
+          <div class="etape" [formGroupName]="i">
+            <input formControlName="ville" placeholder="Ville" />
+            <input type="date" formControlName="date" />
+            <button type="button" (click)="retirerEtape(i)">Retirer</button>
+            @if (messageErreur(etape.controls.ville); as message) {
+              <small class="erreur">{{ message }}</small>
+            }
+          </div>
+        } @empty {
+          <p>Aucune étape pour le moment.</p>
+        }
+      </div>
+
+      <button type="button" (click)="ajouterEtape()">Ajouter une étape</button>
+    </fieldset>
   </form>
 
   <h3>État du formulaire (provisoire)</h3>

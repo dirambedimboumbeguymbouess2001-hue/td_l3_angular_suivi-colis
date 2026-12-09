@@ -14,7 +14,13 @@
       "destination": "Port-Gentil",
       "poidsKg": 12.5,
       "statut": "en_transit",
-      "dateCreation": "2026-12-04"
+      "dateCreation": "2026-12-04",
+      "etapes": 
+      [
+        { "ville": "Libreville", "date": "2026-12-04" },
+        { "ville": "Lambaréné", "date": "2026-12-05" },
+        { "ville": "Port-Gentil", "date": "2026-12-06" }
+      ]
     },
     {
       "id": 3,

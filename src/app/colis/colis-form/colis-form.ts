@@ -2,15 +2,22 @@ import { JsonPipe } from '@angular/common';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import {
   AbstractControl,
+  FormControl,
+  FormGroup,
   NonNullableFormBuilder,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Colis } from '../../models/colis';
+import { Colis, Etape } from '../../models/colis';
 import { telephoneGabonais } from '../../validators/telephone';
 import { ColisService } from '../colis-service';
 import { LIBELLES_STATUT, ORDRE_STATUTS } from '../statuts';
+
+type EtapeForm = FormGroup<{
+  ville: FormControl<string>;
+  date: FormControl<string>;
+}>;
 
 @Component({
   selector: 'app-colis-form',
@@ -31,6 +38,8 @@ export class ColisForm implements OnInit {
   chargement = signal(false);
   erreur = signal<string | null>(null);
 
+  etapes = this.fb.array<EtapeForm>([]);
+
   form = this.fb.group({
     reference: ['', [Validators.required, Validators.pattern(/^CLS-/)]],
     destination: ['', Validators.required],
@@ -40,6 +49,7 @@ export class ColisForm implements OnInit {
       nom: [''],
       telephone: ['', telephoneGabonais],
     }),
+    etapes: this.etapes,
   });
 
   ngOnInit(): void {
@@ -54,6 +64,8 @@ export class ColisForm implements OnInit {
     this.service.obtenir(Number(this.id())).subscribe({
       next: (colis) => {
         this.form.patchValue(colis);
+        this.etapes.clear();
+        colis.etapes?.forEach((etape) => this.etapes.push(this.nouvelleEtape(etape)));
         this.chargement.set(false);
       },
       error: (e: Error) => {
@@ -61,6 +73,21 @@ export class ColisForm implements OnInit {
         this.chargement.set(false);
       },
     });
+  }
+
+  nouvelleEtape(etape?: Etape): EtapeForm {
+    return this.fb.group({
+      ville: [etape?.ville ?? '', Validators.required],
+      date: [etape?.date ?? ''],
+    });
+  }
+
+  ajouterEtape(): void {
+    this.etapes.push(this.nouvelleEtape());
+  }
+
+  retirerEtape(index: number): void {
+    this.etapes.removeAt(index);
   }
 
   messageErreur(controle: AbstractControl): string | null {
