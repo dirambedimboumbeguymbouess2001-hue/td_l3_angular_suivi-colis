@@ -9,5 +9,9 @@ export const routes: Routes = [
   { path: 'colis', component: ColisListe, title: 'Les colis' },
   { path: 'colis/nouveau', component: ColisForm, title: 'Nouveau colis' },
   { path: 'colis/:id', component: ColisDetail, title: 'Détail du colis' },
+  {
+    path: 'admin',
+    loadChildren: () => import('./admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+  },
   { path: '**', component: PageIntrouvable, title: 'Page introuvable' },
 ];
