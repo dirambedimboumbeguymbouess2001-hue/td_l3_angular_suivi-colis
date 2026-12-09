@@ -11,12 +11,21 @@
   <form [formGroup]="form">
     <label for="reference">Référence</label>
     <input id="reference" formControlName="reference" />
+    @if (messageErreur(form.controls.reference); as message) {
+      <small class="erreur">{{ message }}</small>
+    }
 
     <label for="destination">Destination</label>
     <input id="destination" formControlName="destination" />
+    @if (messageErreur(form.controls.destination); as message) {
+      <small class="erreur">{{ message }}</small>
+    }
 
     <label for="poids">Poids (kg)</label>
     <input id="poids" type="number" formControlName="poidsKg" />
+    @if (messageErreur(form.controls.poidsKg); as message) {
+      <small class="erreur">{{ message }}</small>
+    }
 
     <label for="statut">Statut</label>
     <select id="statut" formControlName="statut">
@@ -33,9 +42,13 @@
 
       <label for="telephone">Téléphone</label>
       <input id="telephone" formControlName="telephone" />
+      @if (messageErreur(form.controls.expediteur.controls.telephone); as message) {
+        <small class="erreur">{{ message }}</small>
+      }
     </fieldset>
   </form>
 
-  <h3>Valeur du formulaire (provisoire)</h3>
+  <h3>État du formulaire (provisoire)</h3>
+  <p>Formulaire valide : {{ form.valid ? 'oui' : 'non' }}</p>
   <pre>{{ form.value | json }}</pre>
 }

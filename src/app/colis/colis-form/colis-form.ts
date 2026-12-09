@@ -1,8 +1,14 @@
 import { JsonPipe } from '@angular/common';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import {
+  AbstractControl,
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Colis } from '../../models/colis';
+import { telephoneGabonais } from '../../validators/telephone';
 import { ColisService } from '../colis-service';
 import { LIBELLES_STATUT, ORDRE_STATUTS } from '../statuts';
 
@@ -26,13 +32,13 @@ export class ColisForm implements OnInit {
   erreur = signal<string | null>(null);
 
   form = this.fb.group({
-    reference: [''],
-    destination: [''],
-    poidsKg: [0],
+    reference: ['', [Validators.required, Validators.pattern(/^CLS-/)]],
+    destination: ['', Validators.required],
+    poidsKg: [0, [Validators.required, Validators.min(0.1)]],
     statut: ['en_attente' as Colis['statut']],
     expediteur: this.fb.group({
       nom: [''],
-      telephone: [''],
+      telephone: ['', telephoneGabonais],
     }),
   });
 
@@ -55,5 +61,24 @@ export class ColisForm implements OnInit {
         this.chargement.set(false);
       },
     });
+  }
+
+  messageErreur(controle: AbstractControl): string | null {
+    if (!controle.touched || controle.valid) {
+      return null;
+    }
+    if (controle.hasError('required')) {
+      return 'Ce champ est obligatoire.';
+    }
+    if (controle.hasError('pattern')) {
+      return 'La référence doit commencer par CLS-.';
+    }
+    if (controle.hasError('min')) {
+      return "Le poids doit être d'au moins 0,1 kg.";
+    }
+    if (controle.hasError('telephoneGabonais')) {
+      return 'Numéro invalide : 9 chiffres, commençant par 06 ou 07.';
+    }
+    return null;
   }
 }
