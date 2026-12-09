@@ -19,5 +19,6 @@
     @if (c.expediteur) {
       <p>Expéditeur : {{ c.expediteur.nom }} ({{ c.expediteur.telephone }})</p>
     }
+    <p><a [routerLink]="['/colis', c.id, 'modifier']">Modifier ce colis</a></p>
   }
 }

@@ -8,6 +8,7 @@ export const routes: Routes = [
   { path: '', redirectTo: 'colis', pathMatch: 'full' },
   { path: 'colis', component: ColisListe, title: 'Les colis' },
   { path: 'colis/nouveau', component: ColisForm, title: 'Nouveau colis' },
+  { path: 'colis/:id/modifier', component: ColisForm, title: 'Modifier le colis' },
   { path: 'colis/:id', component: ColisDetail, title: 'Détail du colis' },
   {
     path: 'admin',
