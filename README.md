@@ -47,3 +47,13 @@ L'application s'ouvre sur http://localhost:4200. Elle se recharge automatiquemen
 | `ng test` | Lance les tests unitaires |
 | `ng build` | Construit la version de production dans `dist/` |
 | `ng g c dossier/nom` | Génère un composant |
+
+## Fonctionnalités
+
+- Liste des colis chargée depuis une API (json-server)
+- Création, modification et suppression d'un colis
+- Recherche de colis
+- Page de détail d'un colis
+- Formulaire avec validation du numéro de téléphone gabonais
+- Liste d'étapes du trajet
+- Zone d'administration en chargement différé
